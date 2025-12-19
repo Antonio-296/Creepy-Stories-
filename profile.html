@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile - Creepy Stories</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/profile.css" />
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script type="module" src="js/script.js"></script>
+    <script type="module" src="js/profile.js"></script>
+    <link rel="icon" href="images/cresent-moon.png" />
+  </head>
+
+  <body>
+    <nav id="sidebar">
+      <ul>
+        <li>
+          <span class="logo">Creepy Stories</span>
+          <button id="toggle-btn">
+            <img
+              src="images/cresent-moon.png"
+              alt=""
+              height="30px"
+              width="30px" />
+          </button>
+        </li>
+        <li>
+          <a href="index.html"
+            ><img
+              src="images/home-icon.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Home</span>
+          </a>
+        </li>
+        <li class="li-write">
+          <a href="posting.html"
+            ><img
+              src="images/writing.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Write your own</span></a
+          >
+        </li>
+        <li class="li-profile active">
+          <a href="profile.html">
+            <img
+              src="images/profile.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Profile</span></a
+          >
+        </li>
+        <li>
+          <a href=""></a>
+        </li>
+      </ul>
+    </nav>
+
+    <main>
+      <!-- Not signed in -->
+      <div id="not-logged-in" class="profile-container">
+        <div class="profile-card">
+          <img src="images/profile.png" alt="Profile" class="profile-avatar" />
+          <h1>Welcome to Your Profile</h1>
+          <p class="profile-subtitle">Please login or register to continue</p>
+
+          <div class="auth-buttons">
+            <button id="show-login-page" class="primary-btn">Login</button>
+            <button id="show-register-page" class="secondary-btn">
+              Register
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Login Form -->
+      <div id="login-container" class="profile-container" style="display: none">
+        <div class="profile-card">
+          <h1>Login</h1>
+          <div class="auth-form">
+            <input
+              type="email"
+              id="profile-login-email"
+              placeholder="Email"
+              required />
+            <input
+              type="password"
+              id="profile-login-password"
+              placeholder="Password"
+              required />
+            <button id="profile-login-btn" class="primary-btn">Login</button>
+            <p class="auth-switch">
+              Don't have an account?
+              <span id="switch-to-register">Register</span>
+            </p>
+            <p id="profile-login-error" class="error-message"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registertration Form -->
+      <div
+        id="register-container"
+        class="profile-container"
+        style="display: none">
+        <div class="profile-card">
+          <h1>Register</h1>
+          <div class="auth-form">
+            <input
+              type="text"
+              id="profile-register-username"
+              placeholder="Username"
+              required />
+            <input
+              type="email"
+              id="profile-register-email"
+              placeholder="Email"
+              required />
+            <input
+              type="password"
+              id="profile-register-password"
+              placeholder="Password"
+              required />
+            <button id="profile-register-btn" class="primary-btn">
+              Register
+            </button>
+            <p class="auth-switch">
+              Already have an account? <span id="switch-to-login">Login</span>
+            </p>
+            <p id="profile-register-error" class="error-message"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Signed in -->
+      <div id="logged-in" class="profile-container" style="display: none">
+        <div class="profile-card">
+          <img src="images/profile.png" alt="Profile" class="profile-avatar" />
+          <h1 id="profile-username">Username</h1>
+          <p id="profile-email" class="profile-subtitle">email@example.com</p>
+
+          <div class="profile-stats">
+            <div class="stat-item">
+              <span class="stat-number">0</span>
+              <span class="stat-label">Stories Written</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-number">0</span>
+              <span class="stat-label">Total Views</span>
+            </div>
+          </div>
+
+          <button id="logout-btn" class="secondary-btn logout-btn">
+            Logout
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggleButton = document.getElementById("toggle-btn");
+        const sidebar = document.getElementById("sidebar");
+
+        if (toggleButton && sidebar) {
+          toggleButton.addEventListener("click", function () {
+            console.log("Toggle button clicked!"); // Debug line
+            sidebar.classList.toggle("close");
+            toggleButton.classList.toggle("rotate");
+          });
+        } else {
+          console.error("Toggle button or sidebar not found!");
+        }
+      });
+    </script>
+
+    <!-- Loads module script after -->
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>

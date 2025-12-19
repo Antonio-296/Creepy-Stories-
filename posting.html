@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Story Posting</title>
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="icon" href="images/cresent-moon.png" />
+    <script type="text/javascript" src="js/script.js" defer></script>
+  </head>
+  <body>
+    <nav id="sidebar">
+      <ul>
+        <li>
+          <span class="logo">Creepy Stories</span>
+          <button id="toggle-btn">
+            <img
+              src="images/cresent-moon.png"
+              alt=""
+              height="30px"
+              width="30px" />
+          </button>
+        </li>
+        <li>
+          <a href="index.html"
+            ><img
+              src="images/home-icon.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Home</span>
+          </a>
+        </li>
+        <li class="active">
+          <a href="posting.html"
+            ><img
+              src="images/writing.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Write your own</span></a
+          >
+        </li>
+        <li>
+          <a href="profile.html"
+            ><img
+              src="images/profile.png"
+              alt=""
+              height="30px"
+              width="30px" /><span>Profile</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <main>
+      <form action="posting.html" method="post">
+        <div class="textarea-wrapper">
+          <textarea
+            name="story-title"
+            id="story-title"
+            placeholder="What story will you tell..."
+            spellcheck="false"
+            maxlength="300"></textarea>
+        </div>
+        <button type="submit">Post Story</button>
+        <div class="textarea-wrapper">
+          <textarea
+            name="story-text"
+            id="story-text"
+            spellcheck="false"
+            placeholder="Tell your story..."
+            maxlength="20000"></textarea>
+        </div>
+      </form>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const toggleButton = document.getElementById("toggle-btn");
+        const sidebar = document.getElementById("sidebar");
+
+        if (toggleButton && sidebar) {
+          toggleButton.addEventListener("click", function () {
+            console.log("Toggle button clicked!"); // Debug line
+            sidebar.classList.toggle("close");
+            toggleButton.classList.toggle("rotate");
+          });
+        } else {
+          console.error("Toggle button or sidebar not found!");
+        }
+      });
+    </script>
+
+    <script type="module" src="js/script.js"></script>
+  </body>
+</html>
