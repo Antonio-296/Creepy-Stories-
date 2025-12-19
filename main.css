@@ -1,0 +1,440 @@
+/*GENERIC STYLING*/
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Brush Script MT", cursive;
+  overflow: hidden;
+}
+
+/*SIDEBAR*/
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 250px;
+  height: 100vh;
+  background-color: #191919;
+  border-right: 1px solid #242424;
+  overflow-y: auto;
+  transition: width 0.3s ease;
+  z-index: 100;
+}
+
+#sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#sidebar.close {
+  width: 56px;
+}
+
+#sidebar > ul > li:first-child {
+  display: flex;
+  overflow: hidden;
+  align-items: center;
+  padding: 0.75rem;
+}
+
+.logo {
+  font-size: 1.2rem;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #cab2fb;
+  flex: 1;
+}
+
+#sidebar.close .logo {
+  opacity: 0;
+  width: 0;
+  pointer-events: none;
+}
+
+#toggle-btn {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+#toggle-btn:hover {
+  background-color: rgba(202, 178, 251, 0.1);
+}
+
+/*NAV LINKS*/
+#sidebar a {
+  display: flex;
+  align-items: center;
+
+  padding: 0.75rem 13px;
+  text-decoration: none;
+  color: #cab2fb;
+  border-radius: 0.5rem;
+  transition: background-color 0.2s ease;
+}
+
+#sidebar a:hover {
+  background-color: rgba(202, 178, 251, 0.1);
+}
+
+#sidebar li.active a {
+  background-color: rgba(202, 178, 251, 0.15);
+}
+
+#sidebar a span {
+  white-space: nowrap;
+}
+
+#sidebar a img {
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+#sidebar.close a {
+  padding-left: 13px;
+}
+
+#sidebar.close a span {
+  display: none;
+}
+
+#sidebar.close a img {
+  margin-right: 0;
+}
+
+/*MAIN CONTENT*/
+main {
+  margin-left: 250px;
+  width: calc(100vw - 250px);
+  height: 100vh;
+  padding: 2.5%;
+  overflow: hidden;
+  background-color: #191919;
+  transition: margin-left 0.3s ease, width 0.3s ease;
+  box-sizing: border-box;
+}
+
+#sidebar.close ~ main {
+  margin-left: 56px;
+  width: calc(100vw - 56px);
+}
+
+/*CONTAINERS*/
+.search-container {
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0 1rem;
+}
+
+#search-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: #2a2a2a;
+  border: none;
+  border-radius: 4px;
+  color: #cab2fb;
+  font-family: "Brush Script MT", cursive;
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: background-color 0.2s ease;
+}
+
+#search-input::placeholder {
+  color: #8a7aa8;
+}
+
+#search-input:focus {
+  outline: none;
+  background-color: #2f2f2f;
+}
+
+.ulist {
+  display: block;
+  width: 100%;
+  height: 88vh;
+  max-height: calc(100vh - 12vh);
+  margin: 0;
+  background-color: #191919;
+  border: none;
+  border-radius: 0;
+  padding: 1rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.no-results {
+  padding: 2rem;
+  text-align: center;
+  color: #8a7aa8;
+  font-size: 1.2rem;
+}
+
+.no-results p {
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0.75rem;
+  margin-bottom: 0.5rem;
+  background-color: #2a2a2a;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+  overflow: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.list:last-child {
+  margin-bottom: 0;
+}
+
+.list:hover {
+  background-color: #2f2f2f;
+}
+
+.list a {
+  color: #cab2fb;
+  text-decoration: none;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 1rem;
+  max-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.list a:hover {
+  color: #d4c4fc;
+}
+
+/*SCROLLBAR STYLING*/
+.ulist::-webkit-scrollbar {
+  width: 8px;
+}
+
+.ulist::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 4px;
+}
+
+.ulist::-webkit-scrollbar-thumb {
+  background: #cab2fb;
+  border-radius: 4px;
+}
+
+.ulist::-webkit-scrollbar-thumb:hover {
+  background: #d4c4fc;
+}
+
+#sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+#sidebar::-webkit-scrollbar-track {
+  background: #191919;
+}
+
+#sidebar::-webkit-scrollbar-thumb {
+  background: #cab2fb;
+  border-radius: 3px;
+}
+
+/*MOBILE*/
+
+@media (max-width: 768px) {
+  /*For making bottom navigation instead of sidebar*/
+  #sidebar {
+    position: fixed;
+    bottom: 0;
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    border-right: none;
+    border-top: 1px solid #242424;
+    background-color: #191919;
+    overflow: hidden;
+    z-index: 100;
+  }
+
+  /*Disables collapse behavior*/
+  #sidebar.close {
+    width: 100%;
+  }
+
+  /*Remove logo row*/
+  #sidebar > ul > li:first-child {
+    display: none;
+  }
+
+  /*Horizontal nav layout*/
+  #sidebar ul {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-evenly;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+  }
+
+  #sidebar li {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /*Hides empty list items on mobile*/
+  #sidebar li:has(a[href=""]),
+  #sidebar li:has(a:empty) {
+    display: none;
+  }
+
+  #sidebar a {
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  #sidebar a span {
+    display: none;
+  }
+
+  #sidebar a img {
+    margin: 0;
+  }
+
+  /*MAIN CONTENT RESET*/
+  main {
+    margin-left: 0;
+    width: 100%;
+    height: calc(100vh - 70px);
+    padding: 1rem;
+    padding-bottom: calc(1rem + 70px);
+    overflow-y: auto;
+  }
+
+  /* Prevent desktop sibling rule from applying */
+  #sidebar.close ~ main {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/*CSS for posting.html*/
+
+main form {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 1rem;
+  padding: 0;
+  max-width: none;
+  margin: 0;
+}
+
+main form .textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+main form .textarea-wrapper:first-child {
+  flex-shrink: 0;
+  margin-bottom: 1.5rem;
+}
+
+main form .textarea-wrapper:last-child {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+main form textarea {
+  width: 100%;
+  background-color: #2a2a2a;
+  color: #cab2fb;
+  font-family: "Brush Script MT", cursive;
+  font-size: 1rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #cab2fb;
+  border-radius: 8px;
+  resize: none !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-sizing: border-box;
+}
+
+main form textarea#story-title {
+  height: 100px;
+  flex-shrink: 0;
+  text-align: center;
+}
+
+main form textarea#story-text {
+  height: 100%;
+  min-height: 0;
+}
+
+main form textarea::placeholder {
+  color: #8a7aa8;
+}
+
+main form textarea:focus {
+  outline: none;
+  background-color: #2f2f2f;
+}
+
+main form button {
+  flex-shrink: 0;
+  align-self: flex-end;
+  padding: 0.75rem 2rem;
+  background-color: #cab2fb;
+  color: #191919;
+  font-family: "Brush Script MT", cursive;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+main form button:hover {
+  background-color: #d4c4fc;
+  transform: translateY(-1px);
+}
+
+main form button:active {
+  transform: translateY(0);
+}
+
+/*Responsivnes*/
+@media (max-width: 768px) {
+  main form textarea#story-title {
+    height: 80px;
+  }
+}
+
+/*smaller changes for profile*/
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  width: 100%;
+}
