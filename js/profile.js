@@ -1,3 +1,4 @@
+// js/profile.js
 import { auth } from "./firebase.js";
 import {
   createUserWithEmailAndPassword,
@@ -5,7 +6,7 @@ import {
   signOut,
   onAuthStateChanged,
   updateProfile,
-} from "firebase/auth";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 // View management
 function showView(viewId) {
@@ -26,6 +27,8 @@ function showView(viewId) {
 
 // Initialize profile page
 document.addEventListener("DOMContentLoaded", function () {
+  console.log("Profile page loaded");
+
   // Check auth state
   onAuthStateChanged(auth, (user) => {
     if (user) {
@@ -45,7 +48,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Show register form
   const showRegisterBtn = document.getElementById("show-register-page");
   if (showRegisterBtn) {
     showRegisterBtn.addEventListener("click", () => {
@@ -53,7 +55,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Switch to register from login
   const switchToRegister = document.getElementById("switch-to-register");
   if (switchToRegister) {
     switchToRegister.addEventListener("click", () => {
@@ -62,7 +63,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Switch to login from register
   const switchToLogin = document.getElementById("switch-to-login");
   if (switchToLogin) {
     switchToLogin.addEventListener("click", () => {
@@ -71,19 +71,16 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   }
 
-  // Login button handler
   const loginBtn = document.getElementById("profile-login-btn");
   if (loginBtn) {
     loginBtn.addEventListener("click", handleLogin);
   }
 
-  // Register button handler
   const registerBtn = document.getElementById("profile-register-btn");
   if (registerBtn) {
     registerBtn.addEventListener("click", handleRegister);
   }
 
-  // Logout button handler
   const logoutBtn = document.getElementById("logout-btn");
   if (logoutBtn) {
     logoutBtn.addEventListener("click", handleLogout);
@@ -123,6 +120,8 @@ async function handleLogin() {
   const password = document.getElementById("profile-login-password").value;
   const errorElement = document.getElementById("profile-login-error");
 
+  console.log("Login attempt for:", email);
+
   if (!email || !password) {
     errorElement.textContent = "Please fill in all fields";
     return;
@@ -132,17 +131,20 @@ async function handleLogin() {
     await signInWithEmailAndPassword(auth, email, password);
     clearForm("login");
     errorElement.textContent = "";
+    console.log("Login successful!");
   } catch (error) {
+    console.error("Login error:", error);
     errorElement.textContent = getErrorMessage(error.code);
   }
 }
 
-// Handle register
 async function handleRegister() {
   const username = document.getElementById("profile-register-username").value;
   const email = document.getElementById("profile-register-email").value;
   const password = document.getElementById("profile-register-password").value;
   const errorElement = document.getElementById("profile-register-error");
+
+  console.log("Register attempt for:", email);
 
   if (!username || !email || !password) {
     errorElement.textContent = "Please fill in all fields";
@@ -161,14 +163,15 @@ async function handleRegister() {
       password
     );
 
-    // Update user profile with username
     await updateProfile(userCredential.user, {
       displayName: username,
     });
 
     clearForm("register");
     errorElement.textContent = "";
+    console.log("Registration successful!");
   } catch (error) {
+    console.error("Registration error:", error);
     errorElement.textContent = getErrorMessage(error.code);
   }
 }
@@ -178,6 +181,7 @@ async function handleLogout() {
   try {
     await signOut(auth);
     showView("not-logged-in");
+    console.log("Logout successful!");
   } catch (error) {
     console.error("Logout error:", error);
   }

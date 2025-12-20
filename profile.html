@@ -6,13 +6,8 @@
     <title>Profile - Creepy Stories</title>
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/profile.css" />
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
-    <script type="module" src="js/script.js"></script>
-    <script type="module" src="js/profile.js"></script>
     <link rel="icon" href="images/cresent-moon.png" />
   </head>
-
   <body>
     <nav id="sidebar">
       <ul>
@@ -53,34 +48,37 @@
               width="30px" /><span>Profile</span></a
           >
         </li>
-        <li>
-          <a href=""></a>
-        </li>
       </ul>
     </nav>
 
     <main>
-      <!-- Not signed in -->
-      <div id="not-logged-in" class="profile-container">
-        <div class="profile-card">
-          <img src="images/profile.png" alt="Profile" class="profile-avatar" />
-          <h1>Welcome to Your Profile</h1>
-          <p class="profile-subtitle">Please login or register to continue</p>
-
+      <div class="profile-container">
+        <!-- Not Logged In View -->
+        <div id="not-logged-in" class="profile-card">
+          <img
+            src="images/profile.png"
+            alt="User Avatar"
+            class="profile-avatar" />
+          <h1>Welcome!</h1>
+          <p class="profile-subtitle">
+            Sign in or register to share your creepy stories.
+          </p>
           <div class="auth-buttons">
-            <button id="show-login-page" class="primary-btn">Login</button>
+            <button id="show-login-page" class="primary-btn">Sign In</button>
             <button id="show-register-page" class="secondary-btn">
               Register
             </button>
           </div>
         </div>
-      </div>
 
-      <!-- Login Form -->
-      <div id="login-container" class="profile-container" style="display: none">
-        <div class="profile-card">
-          <h1>Login</h1>
-          <div class="auth-form">
+        <!-- Login Form Container -->
+        <div id="login-container" class="profile-card" style="display: none">
+          <img
+            src="images/profile.png"
+            alt="User Avatar"
+            class="profile-avatar" />
+          <h1>Sign In</h1>
+          <form class="auth-form">
             <input
               type="email"
               id="profile-login-email"
@@ -91,24 +89,25 @@
               id="profile-login-password"
               placeholder="Password"
               required />
-            <button id="profile-login-btn" class="primary-btn">Login</button>
+            <div id="profile-login-error" class="error-message"></div>
+            <button type="button" id="profile-login-btn" class="primary-btn">
+              Login
+            </button>
             <p class="auth-switch">
               Don't have an account?
-              <span id="switch-to-register">Register</span>
+              <span id="switch-to-register">Register here</span>
             </p>
-            <p id="profile-login-error" class="error-message"></p>
-          </div>
+          </form>
         </div>
-      </div>
 
-      <!-- Registertration Form -->
-      <div
-        id="register-container"
-        class="profile-container"
-        style="display: none">
-        <div class="profile-card">
+        <!-- Register Form Container -->
+        <div id="register-container" class="profile-card" style="display: none">
+          <img
+            src="images/profile.png"
+            alt="User Avatar"
+            class="profile-avatar" />
           <h1>Register</h1>
-          <div class="auth-form">
+          <form class="auth-form">
             <input
               type="text"
               id="profile-register-username"
@@ -124,35 +123,33 @@
               id="profile-register-password"
               placeholder="Password"
               required />
-            <button id="profile-register-btn" class="primary-btn">
+            <div id="profile-register-error" class="error-message"></div>
+            <button type="button" id="profile-register-btn" class="primary-btn">
               Register
             </button>
             <p class="auth-switch">
-              Already have an account? <span id="switch-to-login">Login</span>
+              Already have an account?
+              <span id="switch-to-login">Sign In here</span>
             </p>
-            <p id="profile-register-error" class="error-message"></p>
-          </div>
+          </form>
         </div>
-      </div>
 
-      <!-- Signed in -->
-      <div id="logged-in" class="profile-container" style="display: none">
-        <div class="profile-card">
-          <img src="images/profile.png" alt="Profile" class="profile-avatar" />
-          <h1 id="profile-username">Username</h1>
-          <p id="profile-email" class="profile-subtitle">email@example.com</p>
-
+        <!-- Logged In View -->
+        <div id="logged-in" class="profile-card" style="display: none">
+          <img
+            src="images/profile.png"
+            alt="User Avatar"
+            class="profile-avatar" />
+          <h1>Welcome, <span id="profile-username"></span>!</h1>
+          <p class="profile-subtitle">
+            Email: <span id="profile-email"></span>
+          </p>
           <div class="profile-stats">
             <div class="stat-item">
               <span class="stat-number">0</span>
-              <span class="stat-label">Stories Written</span>
-            </div>
-            <div class="stat-item">
-              <span class="stat-number">0</span>
-              <span class="stat-label">Total Views</span>
+              <span class="stat-label">Stories</span>
             </div>
           </div>
-
           <button id="logout-btn" class="secondary-btn logout-btn">
             Logout
           </button>
@@ -160,24 +157,10 @@
       </div>
     </main>
 
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        const toggleButton = document.getElementById("toggle-btn");
-        const sidebar = document.getElementById("sidebar");
-
-        if (toggleButton && sidebar) {
-          toggleButton.addEventListener("click", function () {
-            console.log("Toggle button clicked!"); // Debug line
-            sidebar.classList.toggle("close");
-            toggleButton.classList.toggle("rotate");
-          });
-        } else {
-          console.error("Toggle button or sidebar not found!");
-        }
-      });
-    </script>
-
-    <!-- Loads module script after -->
-    <script type="module" src="js/script.js"></script>
+    <!-- Load scripts in correct order -->
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/auth-ui.js"></script>
+    <script type="module" src="js/sidebar.js"></script>
+    <script type="module" src="js/profile.js"></script>
   </body>
 </html>

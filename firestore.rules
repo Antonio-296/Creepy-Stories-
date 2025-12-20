@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /stories/{story} {
+      // Anyone can read stories
+      allow read: if true;
+      
+      // Only authenticated users can create stories
+      allow create: if request.auth != null;
+      
+      // Only the author can update/delete their stories
+      allow update, delete: if request.auth != null && 
+                            request.auth.uid == resource.data.authorId;
+    }
+  }
+}
