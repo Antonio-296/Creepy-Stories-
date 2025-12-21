@@ -1,4 +1,3 @@
-// js/sidebar.js
 document.addEventListener("DOMContentLoaded", function () {
   const toggleButton = document.getElementById("toggle-btn");
   const sidebar = document.getElementById("sidebar");
