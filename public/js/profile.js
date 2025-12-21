@@ -201,7 +201,6 @@ async function handleRegister() {
   }
 }
 
-// Handle logout
 async function handleLogout() {
   try {
     await signOut(auth);
@@ -244,7 +243,6 @@ function clearErrors() {
   if (registerError) registerError.textContent = "";
 }
 
-// Get user-friendly error messages
 function getErrorMessage(errorCode) {
   const errorMessages = {
     "auth/email-already-in-use": "Email is already registered",
